@@ -35,7 +35,7 @@ Authorization: token
 }
 ```
 #### 댓글 작성 실패
-```JSon
+```json
 {
     "status": 400,
     "message": "댓글 작성 실패",
