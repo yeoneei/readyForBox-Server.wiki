@@ -1,45 +1,50 @@
-*[Git Wiki 양식]*
-## 댓글 작성
-> 지연
-> 경로, 요청바디 수정 (2019.01.08)
-
+## 유유 정보 조회
 | 메소드 | 경로                        | 짧은 설명             |
 | ------ | --------------------------- | --------------------- |
-| POST   | /review/comment | 리뷰에 대한 댓글 작성 |
+| GET   | /api/user | 유저 정보 조회 |
 
 
 ### 요청 헤더
 
 ```
 Content-Type: application/json
-Authorization: token
+token: '로그인 JWT 값'
 ```
+(로그인 JWT 값에 user_id, email, name이 들어있음.)
 
 ### 요청 바디
 ```json
 {
-        "review_id" : 21,
-	"content" : "댓글 내용"
 }
 ```
 
 
 ### 응답 바디
 
-#### 댓글 작성 성공
+#### 유저 정보 조회 성공
 ```json
 {
-    "status": 201,
-    "message": "댓글 작성 성공",
-    "data": null
+    "status": 200,
+    "success": true,
+    "message": "데이터 조회 성공",
+    "data": {
+        "user_id": "2"
+        "name": "박재성"
+        "email": "qkrwotjd1445@naver.com"
+        "phone": 01051984332
+        "address": "인천광역시 남구 용현동 66-29 패밀리고시원 202호"
+        "birth": "941011"
+        "gender": 1
+    }
 }
+
 ```
-#### 댓글 작성 실패
+#### 유저 정보 조회 실패
 ```json
 {
     "status": 400,
-    "message": "댓글 작성 실패",
-    "data": null
+    "success": false,
+    "message": "유저 정보 조회 실패"
 }
 ```
 #### 존재하지 않는 리뷰에 댓글 작성
